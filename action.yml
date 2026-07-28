@@ -1,0 +1,25 @@
+{
+  "name": "Auto i18n Translate",
+  "description": "Automatically translate your i18n JSON files when you push changes",
+  "author": "TTM Labs",
+  "branding": { "icon": "globe", "color": "blue" },
+  "inputs": {
+    "source_lang": { "description": "Source language code", "required": true, "default": "en" },
+    "target_langs": { "description": "Comma-separated target languages", "required": true },
+    "files": { "description": "Glob pattern for i18n files", "required": false, "default": "messages/*.json" },
+    "api_key": { "description": "API key for paid tier", "required": false }
+  },
+  "runs": {
+    "using": "composite",
+    "steps": [
+      { "name": "Translate i18n files", "run": "python3 ${{ github.action_path }}/translate.py", "shell": "bash",
+        "env": {
+          "SOURCE_LANG": "${{ inputs.source_lang }}",
+          "TARGET_LANGS": "${{ inputs.target_langs }}",
+          "FILES_PATTERN": "${{ inputs.files }}",
+          "API_KEY": "${{ inputs.api_key }}"
+        }
+      }
+    ]
+  }
+}
